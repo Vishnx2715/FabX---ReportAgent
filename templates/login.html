@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commander Access Portal — ResumeAgent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --navy-900: #0f172a;
+            --navy-800: #1e293b;
+            --navy-600: #475569;
+            --navy-500: #64748b;
+            --navy-300: #cbd5e1;
+            --navy-200: #e2e8f0;
+            --navy-100: #f1f5f9;
+
+            --brand-primary: #0f766e;
+            --brand-primary-hover: #115e59;
+            --brand-blue: #1e40af;
+            --brand-accent: #0284c7;
+            --brand-emerald: #059669;
+
+            --shadow-card: 0 12px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+            --shadow-soft: 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --radius-xl: 20px;
+            --radius-full: 9999px;
+
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--navy-900);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 15%, rgba(15, 118, 110, 0.06) 0%, transparent 35%),
+                radial-gradient(circle at 90% 70%, rgba(2, 132, 199, 0.05) 0%, transparent 40%);
+        }
+
+        /* TOP NAVBAR */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--navy-200);
+            padding: 0.85rem 2.5rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+        }
+
+        .brand-text {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .brand-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            letter-spacing: -0.03em;
+        }
+
+        .text-accent {
+            color: var(--brand-primary);
+        }
+
+        .brand-version {
+            font-size: 0.725rem;
+            font-weight: 700;
+            color: var(--brand-primary);
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 0.15rem 0.5rem;
+            border-radius: var(--radius-full);
+        }
+
+        .pill-status {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--navy-800);
+            background: var(--navy-100);
+            border: 1px solid var(--navy-200);
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-full);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+            animation: pulseAnim 2s infinite;
+        }
+
+        @keyframes pulseAnim {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* MAIN BODY LAYOUT */
+        .portal-body {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 4rem;
+            align-items: center;
+            flex: 1;
+        }
+
+        /* LEFT CONTENT */
+        .left-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--brand-primary);
+            background: rgba(15, 118, 110, 0.08);
+            border: 1px solid rgba(15, 118, 110, 0.2);
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-full);
+            width: fit-content;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--brand-primary);
+            border-radius: 50%;
+        }
+
+        .main-heading {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            color: var(--navy-900);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sub-desc {
+            font-size: 1.05rem;
+            color: var(--navy-600);
+            line-height: 1.6;
+            max-width: 580px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid var(--navy-200);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.2s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--brand-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .f-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .feature-card h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.15rem;
+            color: var(--navy-900);
+        }
+
+        .feature-card p {
+            font-size: 0.775rem;
+            color: var(--navy-600);
+            line-height: 1.4;
+        }
+
+        /* RIGHT LOGIN CARD */
+        .login-card-wrapper {
+            position: relative;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border: 1px solid var(--navy-200);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem 2.25rem;
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+
+        .login-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-tag {
+            font-size: 0.725rem;
+            font-weight: 700;
+            color: var(--brand-primary);
+            background: rgba(15, 118, 110, 0.08);
+            border: 1px solid rgba(15, 118, 110, 0.2);
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+        }
+
+        .badge-verified {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #065f46;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 0.2rem 0.6rem;
+            border-radius: var(--radius-full);
+        }
+
+        .card-title-center {
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title-center h3 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+            color: var(--navy-900);
+        }
+
+        .card-title-center p {
+            font-size: 0.85rem;
+            color: var(--navy-600);
+        }
+
+        /* TAB SWITCH */
+        .auth-tab-switch {
+            display: flex;
+            background: var(--navy-100);
+            border: 1px solid var(--navy-200);
+            border-radius: var(--radius-md);
+            padding: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 0.55rem;
+            font-family: var(--font-sans);
+            font-size: 0.825rem;
+            font-weight: 700;
+            color: var(--navy-600);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .auth-tab.active {
+            background: white;
+            color: var(--navy-900);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* FORM */
+        .form-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .form-label {
+            font-size: 0.775rem;
+            font-weight: 700;
+            color: var(--navy-700);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            color: var(--navy-500);
+            font-size: 0.95rem;
+            pointer-events: none;
+        }
+
+        .auth-input {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid var(--navy-300);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem 0.75rem 2.65rem;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--navy-900);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .auth-input:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+        }
+
+        .btn-authenticate {
+            margin-top: 0.5rem;
+            width: 100%;
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            color: white;
+            border: none;
+            padding: 0.9rem;
+            border-radius: var(--radius-md);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 14px rgba(15, 118, 110, 0.28);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-authenticate:hover {
+            background: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
+            box-shadow: 0 6px 20px rgba(15, 118, 110, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .error-banner {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 0.65rem 0.85rem;
+            border-radius: var(--radius-md);
+            font-size: 0.8rem;
+            display: none;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-footer-caption {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.725rem;
+            font-weight: 600;
+            color: var(--navy-500);
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: white;
+            border-top: 1px solid var(--navy-200);
+            padding: 1.5rem 2.5rem;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--navy-500);
+        }
+
+        @media (max-width: 1024px) {
+            .portal-body {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .navbar, .site-footer {
+                padding: 1rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP HEADER -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <polyline points="9 15 11 17 15 13"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Resume<span class="text-accent">Agent</span></span>
+                    <span class="brand-version">v2.4 Grounded</span>
+                </div>
+            </div>
+
+            <div class="pill-status">
+                <span class="pulse-dot"></span>
+                <span>100% Grounded</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="portal-body">
+
+        <!-- LEFT SECTION -->
+        <div class="left-content">
+            <div class="badge-pill">
+                <span class="badge-dot"></span>
+                <span>Zero-Hallucination Recruitment Engine</span>
+            </div>
+
+            <h1 class="main-heading">
+                Unified AI-Powered<br>
+                <span class="gradient-text">Candidate Evaluation Portal</span>
+            </h1>
+
+            <p class="sub-desc">
+                Secure access portal for recruiters, talent leaders, and hiring teams. Ingest resumes with verifiable source text spans, score candidate fit with zero drift, and automate Gmail pipeline workflows.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="f-icon">🎯</div>
+                    <div>
+                        <h4>100% Grounded Spans</h4>
+                        <p>Verbatim text extraction with zero hallucination</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="f-icon">🤖</div>
+                    <div>
+                        <h4>Multi-Agent Evaluation</h4>
+                        <p>Autonomous job fit scoring & requirement ranking</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="f-icon">✉️</div>
+                    <div>
+                        <h4>Live Gmail Stream Sync</h4>
+                        <p>Automated inbox fetching & attachment extraction</p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="f-icon">📊</div>
+                    <div>
+                        <h4>No-Drift Audit Engine</h4>
+                        <p>Deterministic scoring with 0% variance across runs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT LOGIN CARD -->
+        <div class="login-card-wrapper">
+            <div class="login-card">
+                <div class="login-card-header">
+                    <span class="card-tag">Recruiter Access Portal</span>
+                    <span class="badge-verified">Grounded ✓</span>
+                </div>
+
+                <div class="card-title-center">
+                    <h3>Commander Access Portal</h3>
+                    <p>Sign in to access candidate evaluation systems</p>
+                </div>
+
+                <div class="auth-tab-switch">
+                    <button type="button" class="auth-tab active">Sign In</button>
+                    <button type="button" class="auth-tab" onclick="alert('Registration is restricted to authorized recruitment admins.')">Register</button>
+                </div>
+
+                <div id="error-box" class="error-banner">
+                    <span>⚠️ Invalid login credentials. Check email or password.</span>
+                </div>
+
+                <form id="login-form" class="form-fields" onsubmit="handleAuth(event)">
+                    <div class="form-group">
+                        <label class="form-label">RECRUITER EMAIL</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" id="auth-email" class="auth-input" value="admin123@gmail.com" required placeholder="admin123@gmail.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">SECURITY PASSWORD</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="auth-password" class="auth-input" value="fabx" required placeholder="••••••••••••">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-submit-auth" class="btn-authenticate">
+                        <span>AUTHENTICATE & ENTER →</span>
+                    </button>
+                </form>
+
+                <div class="card-footer-caption">
+                    🔒 CLASSIFIED PLATFORM • INTERNAL SECURE AUTH ACTIVE
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>🔒 CLASSIFIED PLATFORM • AUTHORIZED RECRUITERS ONLY</div>
+            <div>&copy; 2026 ResumeAgent — Grounded Talent Acquisition Suite</div>
+        </div>
+    </footer>
+
+    <script>
+        async function handleAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value.trim();
+            const errorBox = document.getElementById('error-box');
+            const btn = document.getElementById('btn-submit-auth');
+
+            btn.disabled = true;
+            btn.innerText = "AUTHENTICATING...";
+            errorBox.style.display = "none";
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    btn.innerText = "ACCESS GRANTED ✓";
+                    window.location.href = data.redirect || '/';
+                } else {
+                    errorBox.innerText = `⚠️ ${data.error || 'Invalid credentials'}`;
+                    errorBox.style.display = "flex";
+                    btn.disabled = false;
+                    btn.innerText = "AUTHENTICATE & ENTER →";
+                }
+            } catch (err) {
+                errorBox.innerText = "⚠️ Server connection error";
+                errorBox.style.display = "flex";
+                btn.disabled = false;
+                btn.innerText = "AUTHENTICATE & ENTER →";
+            }
+        }
+    </script>
+</body>
+</html>

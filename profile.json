@@ -1,0 +1,130 @@
+{
+  "fields": [
+    {
+      "field_id": "FULL-NAME",
+      "category": "Contact",
+      "status": "FOUND",
+      "value": "SARANYA A",
+      "evidence": "SARANYA A",
+      "source_section": "Contact",
+      "reason": "First valid non-empty line"
+    },
+    {
+      "field_id": "EMAIL",
+      "category": "Contact",
+      "status": "FOUND",
+      "value": "asaranya8970@gmail.com",
+      "evidence": "asaranya8970@gmail.com",
+      "source_section": "Contact",
+      "reason": "Valid email pattern found"
+    },
+    {
+      "field_id": "PHONE",
+      "category": "Contact",
+      "status": "FOUND",
+      "value": "8438476626",
+      "evidence": "8438476626",
+      "source_section": "Contact",
+      "reason": "Valid 10+ digit phone pattern found"
+    },
+    {
+      "field_id": "LINKEDIN",
+      "category": "Contact",
+      "status": "FOUND",
+      "value": "linkedin.com/in/saranya-arumugam-7468ab384/",
+      "evidence": "linkedin.com/in/saranya-arumugam-7468ab384/",
+      "source_section": "Contact",
+      "reason": "Valid LinkedIn URL found"
+    },
+    {
+      "field_id": "LOCATION",
+      "category": "Contact",
+      "status": "FOUND",
+      "value": "Firebase, RE",
+      "evidence": "Firebase, RE",
+      "source_section": "Contact",
+      "reason": "Valid City, ST pattern found"
+    },
+    {
+      "field_id": "HIGHEST-DEGREE",
+      "category": "Education",
+      "status": "FOUND",
+      "value": "B.TECH",
+      "evidence": "B.TECH",
+      "source_section": "Education",
+      "reason": "Valid degree found in Education section"
+    },
+    {
+      "field_id": "LATEST-JOB-TITLE",
+      "category": "Experience",
+      "status": "NOT_FOUND",
+      "value": null,
+      "evidence": "",
+      "source_section": "Experience",
+      "reason": "No valid job title found in Experience section"
+    },
+    {
+      "field_id": "LATEST-COMPANY",
+      "category": "Experience",
+      "status": "NOT_FOUND",
+      "value": null,
+      "evidence": "",
+      "source_section": "Experience",
+      "reason": "No known company found in Experience section"
+    },
+    {
+      "field_id": "SKILLS-LIST",
+      "category": "Skills",
+      "status": "FOUND",
+      "value": "HTML5 CSS3 JavaScript, Firebase REST APIs Git & GitHub",
+      "evidence": "HTML5 CSS3 JavaScript\nFirebase REST APIs Git & GitHub\nMySQL Frontend Development Backend Integration",
+      "source_section": "Skills",
+      "reason": "2 valid skills found"
+    },
+    {
+      "field_id": "CERTIFICATIONS",
+      "category": "Certifications",
+      "status": "FOUND",
+      "value": "\u2022 NPTEL \u2013 Data Mining for Decision Making, \u2022 NPTEL \u2013 The Joy of Computing Using Python",
+      "evidence": "\u2022 NPTEL \u2013 Data Mining for Decision Making\n\u2022 NPTEL \u2013 The Joy of Computing Using Python\n\u2022 NPTEL \u2013 Enhancing Soft Skills and Personality",
+      "source_section": "Certifications",
+      "reason": "2 valid certifications found"
+    },
+    {
+      "field_id": "TOTAL-EXPERIENCE",
+      "category": "Experience",
+      "status": "NOT_FOUND",
+      "value": null,
+      "evidence": "",
+      "source_section": "Experience",
+      "reason": "No date ranges found in Experience section"
+    },
+    {
+      "field_id": "PROJECTS",
+      "category": "Projects",
+      "status": "FOUND",
+      "value": "AgroSmart \u2013 Farmer Market Price & Weather Alert App; Integrated APIs and Firebase for accurate data retrieval.; Designed a user-friendly interface to improve accessibility for farmers.",
+      "evidence": "AgroSmart \u2013 Farmer Market Price & Weather Alert App\n\u2022 Developed a web application that provides real-time market prices, weather updates, and farming guidance.\n\u2022 Integrated APIs and Firebase for accur",
+      "source_section": "Projects",
+      "reason": "3 project entries found"
+    }
+  ],
+  "fit_report": [
+    {
+      "requirement": "Relevant education",
+      "match_status": "MATCHED",
+      "explanation": "Candidate has: B.TECH",
+      "evidence_ref": "HIGHEST-DEGREE",
+      "confidence": "high"
+    },
+    {
+      "requirement": "Relevant technical skills",
+      "match_status": "MISSING",
+      "explanation": "No skills from resume matched the job description",
+      "evidence_ref": "SKILLS-LIST",
+      "confidence": "low"
+    }
+  ],
+  "overall_score": 50,
+  "filename": "SARANYA_RESUME.pdf"
+}

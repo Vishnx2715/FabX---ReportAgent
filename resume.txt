@@ -1,0 +1,13 @@
+John Doe
+john.doe@email.com
+555-123-4567
+San Francisco
+
+EDUCATION
+MIT - Computer Science, 2020
+
+EXPERIENCE
+Google - Software Engineer, 2021-2024
+
+SKILLS
+Python, SQL, Docker, AWS

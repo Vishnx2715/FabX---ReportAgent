@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAgent — Enterprise Candidate Intelligence Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- TOP NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <polyline points="9 15 11 17 15 13"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Resume<span class="text-accent">Agent</span></span>
+                    <span class="brand-version">v2.4 Grounded</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#studio" class="nav-item active">Parser Studio</a>
+                <a href="#analytics-section" class="nav-item">Top Rankings</a>
+                <a href="#gmail-sync-panel" class="nav-item" id="nav-gmail-trigger">
+                    <span class="gmail-dot"></span> Gmail Stream
+                </a>
+                <a href="#architecture" class="nav-item">Architecture</a>
+            </nav>
+
+            <div class="nav-right">
+                <div class="pill-status">
+                    <span class="pulse-dot"></span>
+                    <span>100% Grounded</span>
+                </div>
+                <div class="pill-status" style="background: rgba(37, 99, 235, 0.08); border-color: rgba(37, 99, 235, 0.2); color: #1e40af;">
+                    <span>👤 {{ user_email or 'admin123@gmail.com' }}</span>
+                </div>
+                <a href="/logout" class="btn btn-outline btn-sm" style="color: #dc2626; border-color: #fca5a5;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN WRAPPER -->
+    <main class="page-body">
+
+        <!-- HERO SECTION -->
+        <section class="hero-wrap">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <div class="badge-pill">
+                        <span class="badge-dot"></span>
+                        <span>Zero-Hallucination Recruitment Engine</span>
+                    </div>
+                    <h1 class="hero-heading">
+                        Transform raw resumes into <span class="gradient-text">verified hiring intelligence.</span>
+                    </h1>
+                    <p class="hero-desc">
+                        Ingest PDF, DOCX, and TXT resumes. Extract 12 evidence-anchored candidate fields, evaluate fit against target job descriptions, and rank top shortlists with complete auditability.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#studio" class="btn btn-primary btn-lg">
+                            <span>Open Parser Studio</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <button id="btn-hero-load-sample" class="btn btn-outline btn-lg">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            <span>Load 3 Sample Applicants</span>
+                        </button>
+                    </div>
+                    <div class="hero-trust-bar">
+                        <div class="trust-pill"><span class="check-icon">✓</span> 100% Grounded Spans</div>
+                        <div class="trust-pill"><span class="check-icon">✓</span> Zero Drift Guarantee</div>
+                        <div class="trust-pill"><span class="check-icon">✓</span> Live Gmail Sync</div>
+                    </div>
+                </div>
+
+                <!-- HERO PREVIEW CARD -->
+                <div class="hero-visual">
+                    <div class="neo-card hero-card">
+                        <div class="hero-card-header">
+                            <div class="tag-status tag-live">
+                                <span class="mini-dot"></span> LIVE EVALUATION
+                            </div>
+                            <span class="badge-verified">Grounded ✓</span>
+                        </div>
+
+                        <div class="hero-candidate-item">
+                            <div class="avatar-circle">VV</div>
+                            <div class="candidate-info">
+                                <h3 id="hero-name">Vishnu Vardhan V N</h3>
+                                <p id="hero-role">Web Developer • B.Tech</p>
+                            </div>
+                            <div class="score-metric">
+                                <span class="score-number" id="hero-score">88%</span>
+                                <span class="score-caption">FIT SCORE</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 88%;"></div>
+                        </div>
+
+                        <div class="hero-metrics-grid">
+                            <div class="metric-cell">
+                                <span class="metric-value text-accent">5/5</span>
+                                <span class="metric-label">Matched Reqs</span>
+                            </div>
+                            <div class="metric-cell">
+                                <span class="metric-value">12</span>
+                                <span class="metric-label">Grounded Fields</span>
+                            </div>
+                            <div class="metric-cell">
+                                <span class="metric-value text-success">0%</span>
+                                <span class="metric-label">Drift Variance</span>
+                            </div>
+                        </div>
+
+                        <div class="hero-evidence-notice">
+                            <div class="shield-icon">🛡️</div>
+                            <div>
+                                <strong>Evidence-Anchored Traceability</strong>
+                                <p>Every qualification traces to verbatim text spans</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDIO SECTION -->
+        <section id="studio" class="studio-section">
+            <div class="container-title-block">
+                <span class="kicker">INTELLIGENCE WORKSTATION</span>
+                <h2 class="title-main">Candidate Evaluation & Scoring Studio</h2>
+                <p class="title-sub">Select your target Job Description, ingest resumes via Direct Upload or Gmail, and inspect evidence.</p>
+            </div>
+
+            <!-- TWO-COLUMN WORKSTATION LAYOUT -->
+            <div class="studio-layout">
+                
+                <!-- LEFT COLUMN: INPUT CONTROLS -->
+                <div class="studio-col-left">
+                    
+                    <!-- STEP 1: JOB DESCRIPTION CARD -->
+                    <div class="neo-card control-card">
+                        <div class="card-head">
+                            <div class="step-badge">01</div>
+                            <div class="card-head-text">
+                                <h3>Target Job Description (JD)</h3>
+                                <p>Define technical skills, experience, and education requirements.</p>
+                            </div>
+                        </div>
+
+                        <div class="preset-pills">
+                            <span class="preset-label">Role Templates:</span>
+                            <button type="button" class="pill-btn" data-preset="swe">Software Engineer</button>
+                            <button type="button" class="pill-btn" data-preset="fullstack">Full-Stack Dev</button>
+                            <button type="button" class="pill-btn" data-preset="data">Data Engineer</button>
+                        </div>
+
+                        <textarea id="jd-input" class="neo-textarea" placeholder="Paste target Job Description requirements here... (e.g. Software Engineer with Python, SQL, Cloud, B.Tech/BS degree)"></textarea>
+                    </div>
+
+                    <!-- STEP 2: INGESTION SOURCE CARD -->
+                    <div class="neo-card control-card" id="ingestion-card">
+                        <div class="card-head">
+                            <div class="step-badge">02</div>
+                            <div class="card-head-text">
+                                <h3>Resume Ingestion Source</h3>
+                                <p>Choose Local File / Batch Upload or Live Gmail Inbox Stream.</p>
+                            </div>
+                        </div>
+
+                        <!-- MODE SWITCH TABS -->
+                        <div class="mode-tab-group">
+                            <button type="button" class="mode-tab active" id="btn-mode-file">
+                                <span>📁 File & Batch Upload</span>
+                            </button>
+                            <button type="button" class="mode-tab" id="btn-mode-gmail">
+                                <span>✉️ Gmail Inbox Stream</span>
+                                <span class="mini-badge-glow">Live</span>
+                            </button>
+                        </div>
+
+                        <!-- PANEL 1: FILE & BATCH UPLOAD -->
+                        <div id="panel-file-upload" class="source-view active">
+                            <div id="dropzone" class="neo-dropzone">
+                                <input type="file" id="file-input" multiple accept=".pdf,.docx,.txt" class="dropzone-hidden">
+                                <div class="dropzone-body">
+                                    <div class="dropzone-icon-box">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="17 8 12 3 7 8"/>
+                                            <line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                    </div>
+                                    <h4>Drop PDF, DOCX, or TXT Resumes</h4>
+                                    <p>or <span class="text-accent underline">browse from your computer</span></p>
+                                    <span class="dropzone-hint">Supports single or multi-file batch upload</span>
+                                </div>
+                            </div>
+
+                            <!-- SELECTED FILES LIST -->
+                            <div id="file-list-container" class="selected-files-box hidden">
+                                <div class="files-box-header">
+                                    <span id="file-count-label">0 files selected</span>
+                                    <button type="button" id="btn-clear-files" class="btn-link-danger">Clear All</button>
+                                </div>
+                                <ul id="file-items-list" class="file-chips-list"></ul>
+                            </div>
+
+                            <!-- PRESET TEST RESUMES -->
+                            <div class="sample-pills-row">
+                                <span class="preset-label">Test Samples:</span>
+                                <button type="button" class="pill-btn" data-sample="vishnu">Vishnu Vardhan (PDF)</button>
+                                <button type="button" class="pill-btn" data-sample="saranya">Saranya A (PDF)</button>
+                                <button type="button" class="pill-btn" data-sample="john">John Doe (TXT)</button>
+                            </div>
+
+                            <button id="btn-run-parse" class="btn btn-primary btn-block btn-lg">
+                                <span>Evaluate Candidate Fit</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- PANEL 2: GMAIL INBOX SYNC -->
+                        <div id="panel-gmail-sync" class="source-view">
+                            <div class="gmail-form-wrap">
+                                <div class="input-row">
+                                    <label class="field-label">Recruiter Gmail Address</label>
+                                    <input type="email" id="gmail-email" class="neo-input" placeholder="recruiter@gmail.com">
+                                </div>
+
+                                <div class="input-row">
+                                    <label class="field-label">
+                                        Google App Password (16-character)
+                                        <span class="link-helper" id="btn-help-app-pwd">How to generate?</span>
+                                    </label>
+                                    <input type="password" id="gmail-password" class="neo-input" placeholder="abcd efgh ijkl mnop">
+                                </div>
+
+                                <div class="grid-2col">
+                                    <div class="input-row">
+                                        <label class="field-label">Search Scope</label>
+                                        <select id="gmail-filter" class="neo-select">
+                                            <option value="ALL">All Incoming Emails</option>
+                                            <option value="UNSEEN">Unread Emails Only</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-row">
+                                        <label class="field-label">Max Resumes</label>
+                                        <input type="number" id="gmail-max-emails" class="neo-input" value="10" min="1" max="50">
+                                    </div>
+                                </div>
+
+                                <div id="gmail-help-accordion" class="help-drawer hidden">
+                                    <strong>Google App Password Setup (30s):</strong>
+                                    <ol>
+                                        <li>Visit <strong>Google Account → Security</strong>.</li>
+                                        <li>Enable <strong>2-Step Verification</strong>.</li>
+                                        <li>Search <strong>"App Passwords"</strong>, create one named "ResumeAgent", and copy the 16 letters.</li>
+                                    </ol>
+                                </div>
+
+                                <div class="gmail-btns">
+                                    <button id="btn-sync-live-gmail" type="button" class="btn btn-primary" style="padding: 0.75rem 0.65rem; font-size: 0.85rem;">
+                                        <span>📥 Sync Live Inbox</span>
+                                    </button>
+                                    <button id="btn-mock-gmail-sync" type="button" class="btn btn-outline" style="padding: 0.75rem 0.65rem; font-size: 0.85rem; background: #ffffff; border-color: #0f766e; color: #0f766e;">
+                                        <span>⚡ Instant Demo (3)</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: EVALUATION DASHBOARD -->
+                <div class="studio-col-right">
+                    
+                    <!-- EMPTY STATE -->
+                    <div id="results-empty-state" class="neo-card empty-card">
+                        <div class="empty-icon-circle">
+                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.75">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                        </div>
+                        <h3>No Candidate Evaluated Yet</h3>
+                        <p>Provide a Job Description on the left and upload a resume or sync Gmail to generate the score report.</p>
+                        <button id="btn-empty-load-sample" class="btn btn-primary btn-sm">
+                            Try Instant Sample Resume
+                        </button>
+                    </div>
+
+                    <!-- LOADING STATE -->
+                    <div id="results-loading-state" class="neo-card loading-box hidden">
+                        <div class="radar-spinner"></div>
+                        <h3 id="loading-stage-title">Executing Grounded Evaluation...</h3>
+                        <p id="loading-stage-desc">Running Extractor → Segmenter → 12 Field Parsers → Fit Scorer</p>
+                        <div class="progress-meter-track">
+                            <div class="progress-meter-bar"></div>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVE RESULTS CONTAINER -->
+                    <div id="results-container" class="results-layout hidden">
+                        
+                        <!-- OVERALL SCORE BANNER CARD -->
+                        <div class="neo-card score-banner-card">
+                            <div class="score-banner-top">
+                                <div class="candidate-meta-block">
+                                    <span class="mode-tag" id="res-mode-tag">SINGLE PROFILE EVALUATION</span>
+                                    <h2 class="candidate-name-display" id="res-candidate-name">Candidate Name</h2>
+                                    <p class="file-source-text" id="res-filename">filename.pdf</p>
+                                </div>
+
+                                <div class="gauge-box">
+                                    <div class="gauge-chart">
+                                        <svg viewBox="0 0 36 36" class="gauge-svg">
+                                            <path class="gauge-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <path id="score-circle-path" class="gauge-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        </svg>
+                                        <div class="gauge-text">
+                                            <span class="gauge-val" id="res-score-num">0%</span>
+                                            <span class="gauge-lbl">FIT SCORE</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- STATS STRIP -->
+                            <div class="stats-strip">
+                                <div class="stat-cell">
+                                    <span class="stat-title">Matched Requirements</span>
+                                    <span class="stat-val text-success" id="stat-matched">0</span>
+                                </div>
+                                <div class="stat-cell">
+                                    <span class="stat-title">Partial Matches</span>
+                                    <span class="stat-val text-warning" id="stat-partial">0</span>
+                                </div>
+                                <div class="stat-cell">
+                                    <span class="stat-title">Missing / Not Found</span>
+                                    <span class="stat-val text-danger" id="stat-missing">0</span>
+                                </div>
+                                <div class="stat-cell">
+                                    <span class="stat-title">Grounded Fields</span>
+                                    <span class="stat-val text-accent" id="stat-grounded">12/12</span>
+                                </div>
+                            </div>
+
+                            <!-- ACTIONS -->
+                            <div class="card-footer-actions">
+                                <a href="/download/csv" class="btn btn-outline btn-sm">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    <span>Export CSV Report</span>
+                                </a>
+                                <a href="/download/json" class="btn btn-outline btn-sm">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    <span>Export JSON</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- TABS NAVIGATION BAR -->
+                        <div class="tabs-nav-bar">
+                            <div class="tabs-nav-list">
+                                <button class="tab-item active" data-tab="tab-fields">
+                                    <span>12 Grounded Fields</span>
+                                    <span class="tab-count" id="tab-badge-fields">12</span>
+                                </button>
+                                <button class="tab-item" data-tab="tab-fit">
+                                    <span>JD Fit Report</span>
+                                    <span class="tab-count" id="tab-badge-fit">0</span>
+                                </button>
+                                <button class="tab-item hidden" id="tab-btn-shortlist" data-tab="tab-shortlist">
+                                    <span>Batch Leaderboard</span>
+                                    <span class="tab-count" id="tab-badge-shortlist">0</span>
+                                </button>
+                                <button class="tab-item hidden" id="tab-btn-gmail" data-tab="tab-gmail">
+                                    <span>✉️ Gmail Stream</span>
+                                    <span class="tab-count" id="tab-badge-gmail">0</span>
+                                </button>
+                                <button class="tab-item" data-tab="tab-json">
+                                    <span>Raw JSON</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TAB 1: 12 GROUNDED FIELDS -->
+                        <div id="tab-fields" class="tab-pane active">
+                            <div class="neo-card table-box">
+                                <div class="table-title-row">
+                                    <div>
+                                        <h4>Extracted Candidate Attributes</h4>
+                                        <p>Every field is anchored in captured text evidence with zero hallucination.</p>
+                                    </div>
+                                </div>
+
+                                <div class="responsive-table-wrap">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Field ID</th>
+                                                <th>Category</th>
+                                                <th>Status</th>
+                                                <th>Extracted Value</th>
+                                                <th>Evidence & Section</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="fields-table-body">
+                                            <!-- Dynamically injected -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: FIT REPORT -->
+                        <div id="tab-fit" class="tab-pane">
+                            <div class="neo-card table-box">
+                                <div class="table-title-row">
+                                    <div>
+                                        <h4>Target Job Fit Analysis</h4>
+                                        <p>Requirement-by-requirement scoring evaluated directly against parsed fields.</p>
+                                    </div>
+                                </div>
+
+                                <div id="fit-items-list" class="fit-cards-list">
+                                    <!-- Dynamically injected -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: BATCH SHORTLIST & TOP CANDIDATES FILTER -->
+                        <div id="tab-shortlist" class="tab-pane">
+                            <div class="neo-card table-box">
+                                
+                                <!-- TOP N CANDIDATES FILTER BAR -->
+                                <div class="filter-toolbar">
+                                    <div class="filter-left">
+                                        <h4>Candidate Rankings & Shortlist</h4>
+                                        <p id="shortlist-summary-caption">Ranked by fit score against target Job Description</p>
+                                    </div>
+
+                                    <!-- TOP N SELECTOR -->
+                                    <div class="filter-controls">
+                                        <div class="filter-group">
+                                            <span class="filter-label">Show Top:</span>
+                                            <div class="top-selector-pills">
+                                                <button type="button" class="top-btn" data-top="5">Top 5</button>
+                                                <button type="button" class="top-btn active" data-top="10">Top 10</button>
+                                                <button type="button" class="top-btn" data-top="20">Top 20</button>
+                                                <button type="button" class="top-btn" data-top="all">All</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="filter-group">
+                                            <span class="filter-label">Min Score:</span>
+                                            <select id="select-min-score" class="neo-select select-compact">
+                                                <option value="0">All Scores (0%+)</option>
+                                                <option value="50">50% + Fit</option>
+                                                <option value="70">70% + High Fit</option>
+                                                <option value="85">85% + Exceptional</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="responsive-table-wrap">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 70px;">Rank</th>
+                                                <th>Candidate / File</th>
+                                                <th style="width: 180px;">Fit Score</th>
+                                                <th>Breakdown</th>
+                                                <th style="text-align: right;">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="shortlist-table-body">
+                                            <!-- Dynamically injected -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 4: GMAIL APPLICANTS STREAM & FILTER -->
+                        <div id="tab-gmail" class="tab-pane">
+                            <div class="neo-card table-box">
+                                
+                                <div class="filter-toolbar">
+                                    <div class="filter-left">
+                                        <h4>Incoming Email Applications</h4>
+                                        <p>Candidate resumes fetched and evaluated from Recruiter Gmail Inbox.</p>
+                                    </div>
+
+                                    <div class="filter-controls">
+                                        <div class="filter-group">
+                                            <span class="filter-label">Filter Top:</span>
+                                            <div class="top-selector-pills">
+                                                <button type="button" class="gmail-top-btn" data-gtop="5">Top 5</button>
+                                                <button type="button" class="gmail-top-btn active" data-gtop="10">Top 10</button>
+                                                <button type="button" class="gmail-top-btn" data-gtop="all">All</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="responsive-table-wrap">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 150px;">Score</th>
+                                                <th>Candidate / Email</th>
+                                                <th>Subject</th>
+                                                <th>Attachment</th>
+                                                <th>Date</th>
+                                                <th style="text-align: right;">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="gmail-table-body">
+                                            <!-- Dynamically injected -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 5: RAW JSON -->
+                        <div id="tab-json" class="tab-pane">
+                            <div class="neo-card table-box">
+                                <div class="table-title-row">
+                                    <h4>Normalized JSON Schema</h4>
+                                    <button id="btn-copy-json" class="btn btn-sm btn-outline">Copy JSON</button>
+                                </div>
+                                <pre><code id="json-viewer" class="json-code-box">{}</code></pre>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THREE-STEP ARCHITECTURE SECTION -->
+        <section id="architecture" class="arch-section">
+            <div class="container-title-block">
+                <span class="kicker">SYSTEM DESIGN</span>
+                <h2 class="title-main">Clarity in Three Deterministic Steps</h2>
+                <p class="title-sub">Zero probabilistic drift. Complete grounding in source document text spans.</p>
+            </div>
+
+            <div class="arch-grid">
+                <div class="neo-card arch-card">
+                    <div class="arch-num">01</div>
+                    <h3>Extract & Segment</h3>
+                    <p>Reads PDF and DOCX files without modifying source bytes. Segments sections using a strict, versioned header allowlist.</p>
+                </div>
+                <div class="neo-card arch-card">
+                    <div class="arch-num">02</div>
+                    <h3>Extract 12 Sacred Fields</h3>
+                    <p>Captures contact details, highest degree, company, job title, skills, certifications, and date-computed experience with exact text evidence.</p>
+                </div>
+                <div class="neo-card arch-card">
+                    <div class="arch-num">03</div>
+                    <h3>Score & Rank Fit</h3>
+                    <p>Calculates requirement match confidence against target job description. Outputs sorted shortlists and auditable fit reports.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST BANNER -->
+        <section class="trust-banner-section">
+            <div class="trust-banner">
+                <div class="trust-icon-wrap">🛡️</div>
+                <div class="trust-copy">
+                    <span class="trust-kicker">A TRUSTED EVALUATION STANDARD</span>
+                    <h3>Evidence you can audit. Hiring decisions you can defend.</h3>
+                    <p>Unlike conversational LLMs that hallucinate missing credentials, ResumeAgent guarantees 100% provenance tracing to captured resume text spans.</p>
+                </div>
+                <div class="trust-badge-pill">
+                    <span>✓ 100% Deterministic</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- EVIDENCE INSPECTION MODAL -->
+    <div id="evidence-modal" class="modal-backdrop hidden">
+        <div class="neo-card modal-window">
+            <div class="modal-head">
+                <div class="pill-field-tag">
+                    <span>🔍 Field: <strong id="modal-field-id">FIELD_ID</strong></span>
+                </div>
+                <button id="btn-close-modal" class="modal-close-x">&times;</button>
+            </div>
+
+            <div class="modal-content">
+                <div class="modal-summary-grid">
+                    <div class="summary-cell">
+                        <span class="cell-label">Category</span>
+                        <strong id="modal-category">Contact</strong>
+                    </div>
+                    <div class="summary-cell">
+                        <span class="cell-label">Status</span>
+                        <span id="modal-status-badge" class="badge-status badge-found">FOUND</span>
+                    </div>
+                    <div class="summary-cell">
+                        <span class="cell-label">Source Section</span>
+                        <strong id="modal-section">Contact</strong>
+                    </div>
+                    <div class="summary-cell">
+                        <span class="cell-label">Extracted Value</span>
+                        <strong id="modal-value">Value</strong>
+                    </div>
+                </div>
+
+                <div class="modal-section-label">Captured Source Text Evidence:</div>
+                <div class="evidence-snippet-box" id="modal-evidence-text">
+                    "Raw text snippet from resume"
+                </div>
+
+                <div class="modal-section-label">Extraction Logic & Rationale:</div>
+                <p id="modal-reason-text" class="modal-reason-desc">Pattern matched successfully.</p>
+            </div>
+
+            <div class="modal-foot">
+                <button id="btn-modal-ok" class="btn btn-primary btn-sm">Close Inspector</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-logo">📄 Resume<strong>Agent</strong></span>
+                <span class="footer-sub">Grounded Recruitment Intelligence Platform</span>
+            </div>
+            <div class="footer-links-list">
+                <a href="#studio">Studio</a>
+                <a href="#architecture">Architecture</a>
+                <a href="/health" target="_blank">API Health</a>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2026 ResumeAgent — Production Candidate Evaluation Engine
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

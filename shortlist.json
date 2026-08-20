@@ -1,0 +1,429 @@
+[
+  {
+    "filename": "John_Doe_CV.txt",
+    "score": 80,
+    "profile": {
+      "fields": [
+        {
+          "field_id": "FULL-NAME",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "John Doe",
+          "evidence": "John Doe",
+          "source_section": "Contact",
+          "reason": "First valid non-empty line"
+        },
+        {
+          "field_id": "EMAIL",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "john.doe@email.com",
+          "evidence": "john.doe@email.com",
+          "source_section": "Contact",
+          "reason": "Valid email pattern found"
+        },
+        {
+          "field_id": "PHONE",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "555-123-4567",
+          "evidence": "555-123-4567",
+          "source_section": "Contact",
+          "reason": "Valid 10+ digit phone pattern found"
+        },
+        {
+          "field_id": "LINKEDIN",
+          "category": "Contact",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Contact",
+          "reason": "No LinkedIn URL found"
+        },
+        {
+          "field_id": "LOCATION",
+          "category": "Contact",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Contact",
+          "reason": "No valid location found"
+        },
+        {
+          "field_id": "HIGHEST-DEGREE",
+          "category": "Education",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Education",
+          "reason": "No valid degree found in Education section"
+        },
+        {
+          "field_id": "LATEST-JOB-TITLE",
+          "category": "Experience",
+          "status": "FOUND",
+          "value": "Google - Software Engineer, 2021-2024",
+          "evidence": "Google - Software Engineer, 2021-2024",
+          "source_section": "Experience",
+          "reason": "Valid job title found in Experience section"
+        },
+        {
+          "field_id": "LATEST-COMPANY",
+          "category": "Experience",
+          "status": "FOUND",
+          "value": "Google",
+          "evidence": "Google",
+          "source_section": "Experience",
+          "reason": "Known company name found in Experience section"
+        },
+        {
+          "field_id": "SKILLS-LIST",
+          "category": "Skills",
+          "status": "FOUND",
+          "value": "Python, SQL, Docker, AWS",
+          "evidence": "Python, SQL, Docker, AWS",
+          "source_section": "Skills",
+          "reason": "4 valid skills found"
+        },
+        {
+          "field_id": "CERTIFICATIONS",
+          "category": "Certifications",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Certifications",
+          "reason": "No valid certifications found in Certifications section"
+        },
+        {
+          "field_id": "TOTAL-EXPERIENCE",
+          "category": "Experience",
+          "status": "FOUND",
+          "value": "3 years",
+          "evidence": "Computed from date ranges: 2021-2024",
+          "source_section": "Experience",
+          "reason": "Computed from 1 date ranges: 2021-2024"
+        },
+        {
+          "field_id": "PROJECTS",
+          "category": "Projects",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Projects",
+          "reason": "No Projects section found"
+        }
+      ],
+      "fit_report": [
+        {
+          "requirement": "Relevant job title/role",
+          "match_status": "MATCHED",
+          "explanation": "Current role: Google - Software Engineer, 2021-2024",
+          "evidence_ref": "LATEST-JOB-TITLE",
+          "confidence": "high"
+        },
+        {
+          "requirement": "Relevant technical skills",
+          "match_status": "MATCHED",
+          "explanation": "Candidate has 4 matching skills: python, sql, docker, aws",
+          "evidence_ref": "SKILLS-LIST",
+          "confidence": "high"
+        },
+        {
+          "requirement": "Relevant work experience",
+          "match_status": "MATCHED",
+          "explanation": "Current employer: Google",
+          "evidence_ref": "LATEST-COMPANY",
+          "confidence": "high"
+        },
+        {
+          "requirement": "Relevant work experience (years)",
+          "match_status": "MATCHED",
+          "explanation": "Candidate has 3 years of experience",
+          "evidence_ref": "TOTAL-EXPERIENCE",
+          "confidence": "high"
+        },
+        {
+          "requirement": "Relevant education",
+          "match_status": "NOT_FOUND",
+          "explanation": "Education section not found or no degree detected",
+          "evidence_ref": "HIGHEST-DEGREE",
+          "confidence": "high"
+        }
+      ],
+      "overall_score": 80
+    }
+  },
+  {
+    "filename": "Vishnu_Vardhan_Resume.pdf",
+    "score": 78,
+    "profile": {
+      "fields": [
+        {
+          "field_id": "FULL-NAME",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "VISHNU VARDHAN V N",
+          "evidence": "VISHNU VARDHAN V N",
+          "source_section": "Contact",
+          "reason": "First valid non-empty line"
+        },
+        {
+          "field_id": "EMAIL",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "vishnuvardhanvn27@gmail.com",
+          "evidence": "vishnuvardhanvn27@gmail.com",
+          "source_section": "Contact",
+          "reason": "Valid email pattern found"
+        },
+        {
+          "field_id": "PHONE",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "9486530826",
+          "evidence": "9486530826",
+          "source_section": "Contact",
+          "reason": "Valid 10+ digit phone pattern found"
+        },
+        {
+          "field_id": "LINKEDIN",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "linkedin.com/in/vishnu-vardhan-v-n-88314a383",
+          "evidence": "linkedin.com/in/vishnu-vardhan-v-n-88314a383",
+          "source_section": "Contact",
+          "reason": "Valid LinkedIn URL found"
+        },
+        {
+          "field_id": "LOCATION",
+          "category": "Contact",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Contact",
+          "reason": "No valid location found"
+        },
+        {
+          "field_id": "HIGHEST-DEGREE",
+          "category": "Education",
+          "status": "FOUND",
+          "value": "B.Tech",
+          "evidence": "B.Tech",
+          "source_section": "Education",
+          "reason": "Valid degree found in Education section"
+        },
+        {
+          "field_id": "LATEST-JOB-TITLE",
+          "category": "Experience",
+          "status": "FOUND",
+          "value": "Web Developer",
+          "evidence": "Web Developer",
+          "source_section": "Experience",
+          "reason": "Valid job title found in Experience section"
+        },
+        {
+          "field_id": "LATEST-COMPANY",
+          "category": "Experience",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Experience",
+          "reason": "No known company found in Experience section"
+        },
+        {
+          "field_id": "SKILLS-LIST",
+          "category": "Skills",
+          "status": "FOUND",
+          "value": "Languages & Web: HTML5, CSS3, JavaScript, Development: Responsive Web Design, Full-Stack Fundamentals, UI/UX Optimization, IoT: Sensor Integration, Microcontrollers, Communication Protocols, Other: Search Engine Optimization (SEO), Problem-Solving, Team Collaboration, Adaptability, Leadership, AI Tools: Prompt Engineering, Claude, ChatGPT, Perplexity AI, Google Gemini, GitHub Copilot, Claude Code, Programming: Python, Java, C \u2013 Basic, Version Control: Git & GitHub \u2013 Basic",
+          "evidence": "\u2022 Languages & Web: HTML5, CSS3, JavaScript\n\u2022 Development: Responsive Web Design, Full-Stack Fundamentals, UI/UX Optimization\n\u2022 IoT: Sensor Integration, Microcontrollers, Communication Protocols\n\u2022 Othe",
+          "source_section": "Skills",
+          "reason": "25 valid skills found"
+        },
+        {
+          "field_id": "CERTIFICATIONS",
+          "category": "Certifications",
+          "status": "FOUND",
+          "value": "\u2022 NPTEL Certification \u2013 Distinction, \u2022 The Phases of Penetration Testing, \u2022 Nmap Deep Dive",
+          "evidence": "\u2022 NPTEL Certification \u2013 Distinction\n\u2022 The Phases of Penetration Testing\n\u2022 Nmap Deep Dive\n\u2022 Building Generative AI Skills for Developers",
+          "source_section": "Certifications",
+          "reason": "3 valid certifications found"
+        },
+        {
+          "field_id": "TOTAL-EXPERIENCE",
+          "category": "Experience",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Experience",
+          "reason": "No date ranges found in Experience section"
+        },
+        {
+          "field_id": "PROJECTS",
+          "category": "Projects",
+          "status": "FOUND",
+          "value": "Respondr AI \u2013 AI Command Center for Disaster Response; disasters.; Raksha AI \u2013 Citizen Disaster Alert and Guidance Chatbot; Kavach AI \u2013 Real-Time Accident Detection and SOS Platform; automatically trigger SOS alerts to emergency contacts and responders.",
+          "evidence": "Respondr AI \u2013 AI Command Center for Disaster Response\nAI-powered disaster response and emergency coordination platform that unifies fragmented emergency data, detects and prioritizes\nincidents, and co",
+          "source_section": "Projects",
+          "reason": "9 project entries found"
+        }
+      ],
+      "fit_report": [
+        {
+          "requirement": "Relevant education",
+          "match_status": "MATCHED",
+          "explanation": "Candidate has: B.Tech",
+          "evidence_ref": "HIGHEST-DEGREE",
+          "confidence": "high"
+        },
+        {
+          "requirement": "Relevant technical skills",
+          "match_status": "MATCHED",
+          "explanation": "Candidate has 1 matching skills: python",
+          "evidence_ref": "SKILLS-LIST",
+          "confidence": "medium"
+        },
+        {
+          "requirement": "Relevant job title/role",
+          "match_status": "PARTIAL",
+          "explanation": "Current role: Web Developer",
+          "evidence_ref": "LATEST-JOB-TITLE",
+          "confidence": "medium"
+        }
+      ],
+      "overall_score": 78
+    }
+  },
+  {
+    "filename": "Saranya_A_Resume.pdf",
+    "score": 50,
+    "profile": {
+      "fields": [
+        {
+          "field_id": "FULL-NAME",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "SARANYA A",
+          "evidence": "SARANYA A",
+          "source_section": "Contact",
+          "reason": "First valid non-empty line"
+        },
+        {
+          "field_id": "EMAIL",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "asaranya8970@gmail.com",
+          "evidence": "asaranya8970@gmail.com",
+          "source_section": "Contact",
+          "reason": "Valid email pattern found"
+        },
+        {
+          "field_id": "PHONE",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "8438476626",
+          "evidence": "8438476626",
+          "source_section": "Contact",
+          "reason": "Valid 10+ digit phone pattern found"
+        },
+        {
+          "field_id": "LINKEDIN",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "linkedin.com/in/saranya-arumugam-7468ab384/",
+          "evidence": "linkedin.com/in/saranya-arumugam-7468ab384/",
+          "source_section": "Contact",
+          "reason": "Valid LinkedIn URL found"
+        },
+        {
+          "field_id": "LOCATION",
+          "category": "Contact",
+          "status": "FOUND",
+          "value": "Firebase, RE",
+          "evidence": "Firebase, RE",
+          "source_section": "Contact",
+          "reason": "Valid City, ST pattern found"
+        },
+        {
+          "field_id": "HIGHEST-DEGREE",
+          "category": "Education",
+          "status": "FOUND",
+          "value": "B.TECH",
+          "evidence": "B.TECH",
+          "source_section": "Education",
+          "reason": "Valid degree found in Education section"
+        },
+        {
+          "field_id": "LATEST-JOB-TITLE",
+          "category": "Experience",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Experience",
+          "reason": "No valid job title found in Experience section"
+        },
+        {
+          "field_id": "LATEST-COMPANY",
+          "category": "Experience",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Experience",
+          "reason": "No known company found in Experience section"
+        },
+        {
+          "field_id": "SKILLS-LIST",
+          "category": "Skills",
+          "status": "FOUND",
+          "value": "HTML5 CSS3 JavaScript, Firebase REST APIs Git & GitHub",
+          "evidence": "HTML5 CSS3 JavaScript\nFirebase REST APIs Git & GitHub\nMySQL Frontend Development Backend Integration",
+          "source_section": "Skills",
+          "reason": "2 valid skills found"
+        },
+        {
+          "field_id": "CERTIFICATIONS",
+          "category": "Certifications",
+          "status": "FOUND",
+          "value": "\u2022 NPTEL \u2013 Data Mining for Decision Making, \u2022 NPTEL \u2013 The Joy of Computing Using Python",
+          "evidence": "\u2022 NPTEL \u2013 Data Mining for Decision Making\n\u2022 NPTEL \u2013 The Joy of Computing Using Python\n\u2022 NPTEL \u2013 Enhancing Soft Skills and Personality",
+          "source_section": "Certifications",
+          "reason": "2 valid certifications found"
+        },
+        {
+          "field_id": "TOTAL-EXPERIENCE",
+          "category": "Experience",
+          "status": "NOT_FOUND",
+          "value": null,
+          "evidence": "",
+          "source_section": "Experience",
+          "reason": "No date ranges found in Experience section"
+        },
+        {
+          "field_id": "PROJECTS",
+          "category": "Projects",
+          "status": "FOUND",
+          "value": "AgroSmart \u2013 Farmer Market Price & Weather Alert App; Integrated APIs and Firebase for accurate data retrieval.; Designed a user-friendly interface to improve accessibility for farmers.",
+          "evidence": "AgroSmart \u2013 Farmer Market Price & Weather Alert App\n\u2022 Developed a web application that provides real-time market prices, weather updates, and farming guidance.\n\u2022 Integrated APIs and Firebase for accur",
+          "source_section": "Projects",
+          "reason": "3 project entries found"
+        }
+      ],
+      "fit_report": [
+        {
+          "requirement": "Relevant education",
+          "match_status": "MATCHED",
+          "explanation": "Candidate has: B.TECH",
+          "evidence_ref": "HIGHEST-DEGREE",
+          "confidence": "high"
+        },
+        {
+          "requirement": "Relevant technical skills",
+          "match_status": "MISSING",
+          "explanation": "No skills from resume matched the job description",
+          "evidence_ref": "SKILLS-LIST",
+          "confidence": "low"
+        }
+      ],
+      "overall_score": 50
+    }
+  }
+]
